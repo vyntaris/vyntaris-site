@@ -18,7 +18,8 @@
     edgeFill.setAttribute("d", `M${f(a - s)} 0L${f(a - s)} ${y}${dip.slice(dip.indexOf("Q"))}L${f(z + s)} 0Z`);
     bar.classList.add("edged");
   };
-  new ResizeObserver(drawEdge).observe(bar);
+  const edges = new ResizeObserver(drawEdge);
+  edges.observe(bar); edges.observe(island);
   document.fonts && document.fonts.ready.then(drawEdge);
 
   // the clock, the visitor's own
@@ -27,7 +28,8 @@
   const tick = () => {
     const d = new Date();
     clock.dateTime = d.toISOString();
-    clock.textContent = `${fmt.format(d).replace(",", "")}  ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    const day = innerWidth < 350 ? "" : fmt.format(d).replace(",", "") + "  "; // no room for it on the smallest phones
+    clock.textContent = `${day}${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     setTimeout(tick, (60 - d.getSeconds()) * 1000);
   };
   tick();
@@ -40,14 +42,16 @@
     img.addEventListener("load", done, { once: true });
     img.addEventListener("error", done, { once: true });
   };
-  $$("main img").filter(img => !img.closest(".stage")).forEach(soften);
+  $$("main img").filter(img => !img.closest(".stage, .hero-shot")).forEach(soften);
 
   // side menus: one page at a time, the next picture already here when it's asked for
   $$(".switcher").forEach(sw => {
     const nav = $(".nav", sw), pages = $$("[data-page]", sw);
     if (!nav) return;
-    nav.hidden = false;
+    nav.hidden = false; nav.parentElement.classList.add("on");
     const buttons = $$("button", nav);
+    buttons.forEach(b => { b.id = "tab-" + b.dataset.for; b.setAttribute("aria-controls", b.dataset.for); });
+    pages.forEach(p => { p.id = p.dataset.page; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "tab-" + p.id); p.tabIndex = 0; });
     // pictures of the same desktop: one screen, its wallpaper still, only the panel changing
     let screen = null;
     const shots = $$(".stage img", sw);
@@ -69,13 +73,13 @@
     };
     const open = id => {
       wanted = id;
-      buttons.forEach(b => b.setAttribute("aria-selected", String(b.dataset.for === id)));
+      buttons.forEach(b => { const on = b.dataset.for === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
       pages.forEach(p => { p.hidden = p.dataset.page !== id; });
       if (screen) show(id);
     };
     nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) open(b.dataset.for); });
     nav.addEventListener("keydown", e => {
-      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
       if (!step) return;
       e.preventDefault();
       const i = buttons.indexOf(document.activeElement), b = buttons[(i + step + buttons.length) % buttons.length];
@@ -98,25 +102,105 @@
   // the copy buttons
   const status = $("#status");
   $$("[data-copy]").forEach(b => {
-    b.hidden = false;
+    const word = $("span", b) || b, was = word.textContent;
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText($("#" + b.dataset.copy).textContent); b.textContent = "Copied"; status.textContent = "Command copied"; }
-      catch (e) { b.textContent = "Select it"; }
-      setTimeout(() => { b.textContent = "Copy"; }, 2000);
+      try { await navigator.clipboard.writeText($("#" + b.dataset.copy).textContent); word.textContent = "Copied"; status.textContent = "Copied"; }
+      catch (e) { word.textContent = "Select it"; }
+      setTimeout(() => { word.textContent = was; }, 2000);
     });
   });
 
-  // the workspaces are the sections, and the title is the one you're in
-  const links = $$(".ws a"), title = $(".title");
-  const seen = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    links.forEach(a => {
-      const here = a.hash === "#" + e.target.id;
-      a.toggleAttribute("aria-current", here);
-      if (here) title.textContent = a.title;
+  // the menu closes when you go somewhere else
+  const menu = $(".menu");
+  if (menu) {
+    menu.addEventListener("click", e => { if (e.target.closest("a")) menu.open = false; });
+    document.addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; $("summary", menu).focus(); } });
+  }
+
+  // a picture, as large as the screen
+  let large;
+  $$("[data-zoom]").forEach(a => {
+    a.setAttribute("aria-label", "Enlarge: " + $("img", a).alt);
+    a.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (!large) {
+        large = document.createElement("dialog");
+        large.className = "big-picture"; large.setAttribute("aria-label", "Picture");
+        large.innerHTML = '<button type="button">Close</button><div tabindex="0"><img alt=""></div>';
+        large.addEventListener("click", e => { if (e.target.tagName !== "IMG") large.close(); });
+        document.body.append(large);
+      }
+      const img = $("img", large);
+      img.src = a.href; img.alt = $("img", a).alt;
+      large.showModal();
     });
-  }), { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach(a => { const s = $(a.hash); if (s) seen.observe(s); });
+  });
+
+  // an app's short film takes the place of its picture, fetched when asked for
+  $$("[data-clip]").forEach(b => {
+    const shot = $(".zoom", b.closest("figure")), was = b.innerHTML, label = b.getAttribute("aria-label");
+    b.addEventListener("click", () => {
+      const now = $("video", b.closest("figure"));
+      if (now) { now.remove(); shot.hidden = false; b.innerHTML = was; b.setAttribute("aria-label", label); return; }
+      const v = document.createElement("video");
+      Object.assign(v, { src: b.dataset.clip, muted: true, loop: true, playsInline: true, controls: true });
+      v.setAttribute("aria-label", label.replace("Play", "Film of"));
+      shot.after(v); shot.hidden = true;
+      v.play().catch(() => {});
+      b.innerHTML = "Show the picture"; b.setAttribute("aria-label", "Show the picture again");
+    });
+  });
+
+  // the demo, fetched when someone wants it
+  let demo;
+  const tries = $$("[data-demo]");
+  tries.forEach(b => b.addEventListener("click", async () => {
+    tries.forEach(t => t.setAttribute("aria-busy", "true"));
+    try {
+      await (demo ??= new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/js/os.js"; s.onload = ok; s.onerror = no; document.head.append(s); }));
+      window.vyntarisDemo.start();
+    } catch (e) { demo = null; status.textContent = "The demo didn't load. Try again."; }
+    tries.forEach(t => t.removeAttribute("aria-busy"));
+  }));
+
+  // an update that undoes itself, played start by start
+  const again = $("#break");
+  if (again) {
+    const boots = $(".boots"), starts = [...boots.children];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const say = $("span", again);
+    again.addEventListener("click", async () => {
+      if (again.disabled) return;
+      again.disabled = true;
+      boots.classList.add("playing");
+      starts.forEach(li => li.classList.add("ahead"));
+      for (const li of starts) {
+        li.classList.replace("ahead", "now");
+        await wait($(".bad", li) ? 950 : 500);
+        li.classList.remove("now");
+        status.textContent = `${$("h3", li).textContent}: ${$("i", li).textContent}`;
+        await wait(350);
+      }
+      boots.classList.remove("playing");
+      again.disabled = false; say.textContent = "Break it again";
+    });
+  }
+
+  // the bar says where you are: the last of its sections you've reached
+  const links = $$('.ws a[href^="#"], .menu a[href^="#"]');
+  if (links.length) {
+    const stops = [...new Set(links.map(a => a.hash))].map(h => $(h)).filter(Boolean);
+    let waiting = false;
+    const where = () => {
+      waiting = false;
+      const at = stops.map(s => [s, s.getBoundingClientRect().top]).filter(s => s[1] <= innerHeight * .45).sort((a, b) => b[1] - a[1])[0];
+      links.forEach(a => at && a.hash === "#" + at[0].id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    };
+    addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(where); } }, { passive: true });
+    where();
+  }
 
   // the wiki: Contents follow where you are, closed on a phone; the search looks through every section
   const tocLinks = $$(".toc a");
