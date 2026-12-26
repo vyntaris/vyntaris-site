@@ -69,6 +69,8 @@ code, pre { font-family: var(--mono); font-size: .92em; }
 .ws a[aria-current], .mod[aria-current], .mod[aria-current] .ic { color: var(--on-accent); }
 .ws a[aria-current] b { font-weight: 700; }
 .ws a[aria-current] .ic { opacity: 1; }
+.ws span { display: none; font-size: 12px; font-weight: 500; }
+@media (min-width: 1280px) { .ws span { display: inline; } .ws a { gap: 5px; padding-inline: 8px; } }
 .title { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; }
 .title.swap { animation: title .2s cubic-bezier(0, 0, .2, 1); }
 @keyframes title { from { opacity: 0; transform: translateY(6px); } }
@@ -360,11 +362,11 @@ main img { transition: opacity .45s cubic-bezier(.2, 0, 0, 1), filter .45s cubic
 .get-big .do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .btn.huge { height: 64px; padding-inline: 34px; border-radius: 32px; font-size: 18px; }
 .btn.huge .ic { width: 22px; height: 22px; }
-.needs { display: flex; flex-wrap: wrap; max-width: 58vw; gap: 24px clamp(28px, 3.4vw, 64px); margin-top: clamp(48px, 7vh, 88px); }
-.needs dd { font: 300 clamp(30px, 3vw, 52px)/1 var(--mono); letter-spacing: -.03em; color: var(--text); }
-.needs dt { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.needs { display: flex; flex-wrap: wrap; gap: 20px clamp(24px, 2.6vw, 44px); margin-top: 40px; }
+.needs dt { font-size: 14px; color: var(--muted); }
+.needs dd { margin: 4px 0 0; font-size: 20px; font-weight: 600; color: var(--text); }
 .get-logo { position: absolute; right: max(2vw, (100% - 1320px) / 2); top: min(38%, 400px); width: min(34vw, 560px); height: auto; transform: translateY(-50%); opacity: .9; filter: drop-shadow(0 0 80px color-mix(in oklab, var(--accent) 40%, transparent)); pointer-events: none; }
-@media (max-width: 1100px) { .needs { max-width: none; } .get-logo { top: auto; bottom: -8vw; right: -18vw; transform: none; width: 90vw; opacity: .16; } }
+@media (max-width: 1100px) { .get-logo { top: auto; bottom: -8vw; right: -18vw; transform: none; width: 90vw; opacity: .16; } }
 /* ---- the desktop you can use (js/os.js): the shell's measures, on a page ---- */
 .desk::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
 .os { position: absolute; inset: calc(var(--bar) + 16px) 8px 8px; }
@@ -811,7 +813,6 @@ main img { transition: opacity .45s cubic-bezier(.2, 0, 0, 1), filter .45s cubic
 #download { padding-inline: max(var(--gutter), (100% - 1320px) / 2); }
 #download .all { position: relative; }
 .get-note { max-width: 40ch; }
-.get-big .needs, .get-page .needs { display: block; margin-top: 28px; padding: 0; border: 0; max-width: 56ch; font-size: 17px; color: var(--subtext); }
 .film-text summary { min-height: 44px; align-content: center; }
 
 /* ---- the other pages ---- */
@@ -840,7 +841,6 @@ main img { transition: opacity .45s cubic-bezier(.2, 0, 0, 1), filter .45s cubic
 .get-page .box { max-width: 640px; margin-top: 32px; font-size: 16px; }
 .get-page .do, .lost .do { display: flex; flex-wrap: wrap; gap: 12px; }
 .lost .do { margin-top: 32px; }
-.get-page .needs { margin-top: 40px; max-width: none; }
 .figures { display: flex; flex-wrap: wrap; gap: 24px 40px; }
 .figures div { display: flex; flex-direction: column-reverse; }
 .figures dd { font: 300 34px var(--mono); }
@@ -881,3 +881,12 @@ main img { transition: opacity .45s cubic-bezier(.2, 0, 0, 1), filter .45s cubic
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+@media (max-width: 600px) { .needs { display: grid; grid-template-columns: 1fr 1fr; } }
+/* the features page: a picture under each heading, staying beside the list as you read */
+.sheet-pic { display: block; margin-top: 28px; border: 1px solid var(--rim); border-radius: 14px; overflow: hidden; background: var(--crust); box-shadow: 0 24px 60px -28px color-mix(in oklab, var(--accent) 45%, transparent); }
+.sheet-pic img { display: block; width: 100%; height: auto; transition: transform .45s cubic-bezier(.2, 0, 0, 1); }
+.sheet-pic:hover img { transform: scale(1.02); }
+@media (min-width: 861px) { .sheet > div:first-child:has(.sheet-pic) { position: sticky; top: calc(var(--bar) + 32px); } }
+@media (max-width: 860px) { .sheet-pic { max-width: 520px; } }
+.sheet-pic.bare { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; max-width: 380px; }
+.sheet-pic.bare img { filter: drop-shadow(0 20px 40px color-mix(in oklab, var(--accent) 30%, transparent)); }

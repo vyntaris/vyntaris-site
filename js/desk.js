@@ -202,12 +202,12 @@
   $$(".ws a").forEach(a => {
     const name = a.title;
     a.removeAttribute("title");
-    ["pointerenter", "focus"].forEach(e => a.addEventListener(e, () => entitle(name)));
+    ["pointerenter", "focus"].forEach(e => a.addEventListener(e, () => $("span", a).offsetWidth || entitle(name)));
     ["pointerleave", "blur"].forEach(e => a.addEventListener(e, () => entitle(current)));
   });
 
-  // the bar says where you are: the last of its sections you've reached
-  const links = $$('.ws a[href^="#"], .menu a[href^="#"]');
+  // the bar says where you are, while you're inside one of its sections
+  const links = $$('.ws a[href^="#"], .menu a[href^="#"], .mod[href^="#"]');
   if (links.length) {
     const stops = [...new Set(links.map(a => a.hash))].map(h => $(h)).filter(Boolean);
     const named = $$("[data-title]");
@@ -216,8 +216,8 @@
       waiting = false;
       const win = named.filter(s => s.getBoundingClientRect().top <= innerHeight * .45).at(-1);
       if (win && win.dataset.title !== current) entitle(current = win.dataset.title);
-      const at = stops.map(s => [s, s.getBoundingClientRect().top]).filter(s => s[1] <= innerHeight * .45).sort((a, b) => b[1] - a[1])[0];
-      links.forEach(a => at && a.hash === "#" + at[0].id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+      const at = stops.find(s => { const r = s.getBoundingClientRect(); return r.top <= innerHeight * .45 && r.bottom > innerHeight * .45; });
+      links.forEach(a => at && a.hash === "#" + at.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     };
     addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(where); } }, { passive: true });
     where();
