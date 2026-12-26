@@ -4,7 +4,7 @@
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const root = document.documentElement, desk = $("#desk"), area = $("#os"), isle = $(".island");
   if (!desk || !area || !isle) return;
-  const ic = n => `<svg class="ic" aria-hidden="true"><use href="/shots/ui.svg#${n}"/></svg>`;
+  const ic = n => `<svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#${n}"/></svg>`;
   const el = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -381,7 +381,7 @@
         setTimeout(() => {
           fix.remove(); body.firstElementChild.classList.add("well");
           b.textContent = "Everything's fine"; s.textContent = "Fixed just now";
-          $(".os-verdict use", body).setAttribute("href", "/shots/ui.svg#check"); $("use", row).setAttribute("href", "/shots/ui.svg#check");
+          $(".os-verdict use", body).setAttribute("href", "/shots/ui.svg?v=2#check"); $("use", row).setAttribute("href", "/shots/ui.svg?v=2#check");
           $("p", row).innerHTML = "Printer service: running<small>It was started again.</small>";
           did("fix");
         }, 1100);
