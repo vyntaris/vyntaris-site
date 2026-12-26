@@ -3,52 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vyntaris wiki: installing, using and fixing it</title>
-<meta name="description" content="How to install Vyntaris, what it does, answers to common questions, and what to do when something doesn&#x27;t work.">
-<link rel="canonical" href="https://vyntarisos.com/wiki/">
-<meta property="og:site_name" content="Vyntaris">
-<meta property="og:title" content="Vyntaris wiki: installing, using and fixing it">
-<meta property="og:description" content="How to install Vyntaris, what it does, answers to common questions, and what to do when something doesn&#x27;t work.">
-<meta property="og:image" content="https://vyntarisos.com/shots/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Vyntaris desktop with the control center open.">
+<title>Vyntaris wiki</title>
+<meta name="description" content="How to install Vyntaris, what it does, answers to common questions, and what to do when something doesn't work.">
+<meta property="og:title" content="Vyntaris wiki">
+<meta property="og:description" content="How to install Vyntaris, what it does, answers to common questions, and what to do when something doesn't work.">
+<meta property="og:image" content="https://vyntarisos.com/shots/gallery-tiling.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vyntarisos.com/wiki/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#11111b">
+<link rel="canonical" href="https://vyntarisos.com/wiki/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/desk.css">
-<noscript><style>[data-demo], [data-clip], .needs-js { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-left">
-    <nav class="ws" aria-label="Main"><a href="/" aria-label="1 Home" title="Home"><b>1</b> <svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#home"/></svg><span>Home</span></a><a href="/features/" aria-label="2 Features" title="Features"><b>2</b> <svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#grid_view"/></svg><span>Features</span></a><a href="/#explore" aria-label="3 Explore" title="Explore"><b>3</b> <svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#tune"/></svg><span>Explore</span></a><a href="/performance/" aria-label="4 Performance" title="Performance"><b>4</b> <svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#bar_chart"/></svg><span>Performance</span></a></nav>
-    <a class="brand" href="/" aria-label="Vyntaris, home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.79 11.4L13.97 10.96L14.92 10.55L15.79 10.12L16.57 9.68L16.88 9.05L16.82 8.75L16.79 8.45L16.78 8.15L16.81 7.85L16.85 7.55L16.92 7.26L17.02 6.97L17.14 6.7L17.28 6.44L17.45 6.19L17.66 5.93L17.86 5.71L18.09 5.51L18.33 5.34L18.59 5.18L18.86 5.04L20.16 2.43L16.16 2.43zM6.69 12.72L8.05 12.57L9.18 12.38L10.35 12.12L11.45 11.83L7.26 2.43L1.08 2.43zM22.55 8.18L22.5 7.74L22.36 7.32L22.14 6.93L21.85 6.6L21.5 6.32L21.1 6.12L20.67 6L20.22 5.97L19.78 6.02L19.36 6.16L18.97 6.38L18.64 6.67L18.36 7.03L18.16 7.42L18.04 7.85L18.01 8.3L18.06 8.74L18.2 9.16L18.42 9.55L18.71 9.88L19.07 10.16L19.46 10.36L19.89 10.48L20.34 10.51L20.78 10.46L21.2 10.32L21.59 10.1L21.92 9.81L22.2 9.45L22.4 9.06L22.52 8.63zM3.06 13.46L3.08 13.5L0.65 14.24L0.75 14.52L0.89 14.78L1.1 15.07L1.3 15.28L1.56 15.51L1.85 15.7L2.15 15.86L2.52 16.01L2.92 16.14L3.34 16.24L3.77 16.32L4.23 16.37L4.78 16.41L5.88 16.41L7.15 16.31L7.92 16.21L8.7 16.08L9.49 15.92L10.4 15.7L11.22 15.49L12.13 15.21L12.93 14.95L13.82 14.62L14.69 14.27L15.44 13.94L16.25 13.55L16.93 13.19L17.66 12.77L18.25 12.39L18.81 12L19.32 11.6L18.83 11.42L18.37 11.17L17.96 10.85L17.59 10.48L16.86 10.93L15.99 11.39L15.03 11.84L13.99 12.27L12.9 12.66L11.87 12.98L10.83 13.27L9.7 13.53L8.59 13.73L7.52 13.88L6.52 13.96L5.6 13.98L4.79 13.94L4.06 13.84L3.48 13.69L3.23 13.58zM13.4 16.08L11.97 16.54L11.02 16.81L10.07 17.05L9.15 17.24L11.07 20.77z"/></svg></a>
-    <span class="title" aria-hidden="true">Wiki</span>
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.79 11.4L13.97 10.96L14.92 10.55L15.79 10.12L16.57 9.68L16.88 9.05L16.82 8.75L16.79 8.45L16.78 8.15L16.81 7.85L16.85 7.55L16.92 7.26L17.02 6.97L17.14 6.7L17.28 6.44L17.45 6.19L17.66 5.93L17.86 5.71L18.09 5.51L18.33 5.34L18.59 5.18L18.86 5.04L20.16 2.43L16.16 2.43zM6.69 12.72L8.05 12.57L9.18 12.38L10.35 12.12L11.45 11.83L7.26 2.43L1.08 2.43zM22.55 8.18L22.5 7.74L22.36 7.32L22.14 6.93L21.85 6.6L21.5 6.32L21.1 6.12L20.67 6L20.22 5.97L19.78 6.02L19.36 6.16L18.97 6.38L18.64 6.67L18.36 7.03L18.16 7.42L18.04 7.85L18.01 8.3L18.06 8.74L18.2 9.16L18.42 9.55L18.71 9.88L19.07 10.16L19.46 10.36L19.89 10.48L20.34 10.51L20.78 10.46L21.2 10.32L21.59 10.1L21.92 9.81L22.2 9.45L22.4 9.06L22.52 8.63zM3.06 13.46L3.08 13.5L0.65 14.24L0.75 14.52L0.89 14.78L1.1 15.07L1.3 15.28L1.56 15.51L1.85 15.7L2.15 15.86L2.52 16.01L2.92 16.14L3.34 16.24L3.77 16.32L4.23 16.37L4.78 16.41L5.88 16.41L7.15 16.31L7.92 16.21L8.7 16.08L9.49 15.92L10.4 15.7L11.22 15.49L12.13 15.21L12.93 14.95L13.82 14.62L14.69 14.27L15.44 13.94L16.25 13.55L16.93 13.19L17.66 12.77L18.25 12.39L18.81 12L19.32 11.6L18.83 11.42L18.37 11.17L17.96 10.85L17.59 10.48L16.86 10.93L15.99 11.39L15.03 11.84L13.99 12.27L12.9 12.66L11.87 12.98L10.83 13.27L9.7 13.53L8.59 13.73L7.52 13.88L6.52 13.96L5.6 13.98L4.79 13.94L4.06 13.84L3.48 13.69L3.23 13.58zM13.4 16.08L11.97 16.54L11.02 16.81L10.07 17.05L9.15 17.24L11.07 20.77z"/></svg><span>Vyntaris</span></a>
+    <nav class="ws" aria-label="Sections"><a href="/#desk" title="Home" aria-label="Home">1</a><a href="/#film" title="Film" aria-label="Film">2</a><a href="/#inside" title="Inside" aria-label="Inside">3</a><a href="/#panels" title="Panels" aria-label="Panels">4</a><a href="/#apps" title="Apps" aria-label="Apps">5</a><a href="/#numbers" title="Numbers" aria-label="Numbers">6</a><a href="/#download" title="Download" aria-label="Download">7</a></nav>
+    <span class="title"></span>
   </div>
   <div class="island"><time id="clock"></time></div>
   <div class="bar-right">
-    <a class="mod" href="/wiki/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#info"/></svg><span>Wiki</span></a>
-    <a class="mod" href="https://github.com/vyntaris/vyntaris"><svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#terminal"/></svg><span>GitHub</span></a>
-    <i class="divider"></i>
-    <a class="mod get" href="/download/"><svg class="ic" aria-hidden="true"><use href="/shots/ui.svg?v=2#download"/></svg><span>Download</span></a>
-    <details class="menu"><summary aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="/">Home</a><a href="/features/">Features</a><a href="/#explore">Explore</a><a href="/performance/">Performance</a><a href="/wiki/" aria-current="page">Wiki</a><a href="/releases/">Releases</a><a href="/faq/">Questions</a><a href="/community/">Community</a></nav></details>
+    <a class="mod" href="/wiki/"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M483.18-280q12.82 0 21.32-8.63 8.5-8.62 8.5-21.37v-180q0-12.75-8.68-21.38-8.67-8.62-21.5-8.62-12.82 0-21.32 8.62-8.5 8.63-8.5 21.38v180q0 12.75 8.68 21.37 8.67 8.63 21.5 8.63Zm-3.2-314q14.02 0 23.52-9.2T513-626q0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2Zm.29 514q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg><span>Wiki</span></a>
+    <a class="mod" href="https://github.com/vyntaris/vyntaris"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm0-60h680v-436H140v436Zm221-218-83-83q-9-9-8.5-21t9.5-21q9-9 21-9t21 9l104 104q9 9 9 21t-9 21L321-313q-9 9-21 9t-21-9q-9-9-9-21t9-21l82-83Zm159 150q-13 0-21.5-8.5T490-318q0-13 8.5-21.5T520-348h160q13 0 21.5 8.5T710-318q0 13-8.5 21.5T680-288H520Z"/></svg><span>GitHub</span></a>
   </div>
   <i class="no-js-edge"></i>
 </header>
+
 
 <div class="wiki">
   <aside class="side">
     <div class="search"><i><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true"><path d="M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z"/></svg></i><input id="wiki-search" type="search" aria-label="Search the wiki" placeholder="Search the wiki…" autocomplete="off"><b id="wiki-count" hidden></b></div>
     <div id="wiki-hits" hidden></div>
-    <details class="toc" open><summary>Contents</summary><nav aria-label="Contents"><a class="l2" href="#install"><span>1</span>Installing, step by step</a><a class="l3" href="#save-your-files"><span>1.1</span>Save your files</a><a class="l3" href="#download-the-iso"><span>1.2</span>Download the ISO</a><a class="l3" href="#put-it-on-a-usb-stick"><span>1.3</span>Put it on a USB stick</a><a class="l3" href="#if-windows-stays-make-room-for-vyntaris"><span>1.4</span>If Windows stays: make room for Vyntaris</a><a class="l3" href="#turn-secure-boot-off"><span>1.5</span>Turn Secure Boot off</a><a class="l3" href="#start-from-the-stick"><span>1.6</span>Start from the stick</a><a class="l3" href="#answer-the-installer"><span>1.7</span>Answer the installer</a><a class="l3" href="#the-first-start"><span>1.8</span>The first start</a><a class="l2" href="#check"><span>2</span>Checking the download</a><a class="l2" href="#first"><span>3</span>The first minutes</a><a class="l2" href="#faq"><span>4</span>Questions</a><a class="l2" href="#trouble"><span>5</span>When something doesn't work</a><a class="l3" href="#the-usb-stick-doesn-t-start"><span>5.1</span>The USB stick doesn't start</a><a class="l3" href="#the-installer-shows-a-black-screen"><span>5.2</span>The installer shows a black screen</a><a class="l3" href="#no-internet-in-the-installer"><span>5.3</span>No internet in the installer</a><a class="l3" href="#the-installation-failed"><span>5.4</span>The installation failed</a><a class="l3" href="#vyntaris-doesn-t-start-after-an-update"><span>5.5</span>Vyntaris doesn't start after an update</a><a class="l3" href="#vyntaris-doesn-t-start-at-all"><span>5.6</span>Vyntaris doesn't start at all</a><a class="l3" href="#the-desktop-froze-or-disappeared"><span>5.7</span>The desktop froze or disappeared</a><a class="l3" href="#a-monitor-on-the-hdmi-port-stays-dark"><span>5.8</span>A monitor on the HDMI port stays dark</a><a class="l3" href="#something-else"><span>5.9</span>Something else</a><a class="l2" href="#features"><span>6</span>What it does for you</a><a class="l3" href="#updates"><span>6.1</span>Updates</a><a class="l3" href="#drivers"><span>6.2</span>Drivers</a><a class="l3" href="#upkeep"><span>6.3</span>Upkeep</a><a class="l3" href="#what-s-going-on-right-now"><span>6.4</span>What's going on right now</a><a class="l3" href="#privacy"><span>6.5</span>Privacy</a><a class="l3" href="#backups"><span>6.6</span>Backups</a><a class="l3" href="#the-arch-wiki-offline"><span>6.7</span>The Arch Wiki, offline</a><a class="l3" href="#your-phone"><span>6.8</span>Your phone</a><a class="l3" href="#quick-look"><span>6.9</span>Quick Look</a><a class="l3" href="#security"><span>6.10</span>Security</a><a class="l3" href="#games"><span>6.11</span>Games</a><a class="l2" href="#apps"><span>7</span>The apps</a><a class="l3" href="#store"><span>7.1</span>Store</a><a class="l3" href="#dr-help"><span>7.2</span>Dr. Help</a><a class="l2" href="#hood"><span>8</span>Under the hood</a><a class="l2" href="#numbers"><span>9</span>The numbers</a></nav></details>
+    <details class="toc" open><summary>Contents</summary><nav aria-label="Contents"><a class="l2" href="#install"><span>1</span>Installing, step by step</a><a class="l3" href="#save-your-files"><span>1.1</span>Save your files</a><a class="l3" href="#download-the-iso"><span>1.2</span>Download the ISO</a><a class="l3" href="#put-it-on-a-usb-stick"><span>1.3</span>Put it on a USB stick</a><a class="l3" href="#if-windows-stays-make-room-for-vyntaris"><span>1.4</span>If Windows stays: make room for Vyntaris</a><a class="l3" href="#turn-secure-boot-off"><span>1.5</span>Turn Secure Boot off</a><a class="l3" href="#start-from-the-stick"><span>1.6</span>Start from the stick</a><a class="l3" href="#answer-the-installer"><span>1.7</span>Answer the installer</a><a class="l3" href="#the-first-start"><span>1.8</span>The first start</a><a class="l2" href="#check"><span>2</span>Checking the download</a><a class="l2" href="#first"><span>3</span>The first minutes</a><a class="l2" href="#faq"><span>4</span>Questions</a><a class="l2" href="#trouble"><span>5</span>When something doesn't work</a><a class="l3" href="#the-usb-stick-doesn-t-start"><span>5.1</span>The USB stick doesn't start</a><a class="l3" href="#the-installer-shows-a-black-screen"><span>5.2</span>The installer shows a black screen</a><a class="l3" href="#no-internet-in-the-installer"><span>5.3</span>No internet in the installer</a><a class="l3" href="#the-installation-failed"><span>5.4</span>The installation failed</a><a class="l3" href="#vyntaris-doesn-t-start-after-an-update"><span>5.5</span>Vyntaris doesn't start after an update</a><a class="l3" href="#vyntaris-doesn-t-start-at-all"><span>5.6</span>Vyntaris doesn't start at all</a><a class="l3" href="#the-desktop-froze-or-disappeared"><span>5.7</span>The desktop froze or disappeared</a><a class="l3" href="#a-monitor-on-the-hdmi-port-stays-dark"><span>5.8</span>A monitor on the HDMI port stays dark</a><a class="l3" href="#something-else"><span>5.9</span>Something else</a><a class="l2" href="#features"><span>6</span>What it does for you</a><a class="l3" href="#updates"><span>6.1</span>Updates</a><a class="l3" href="#drivers"><span>6.2</span>Drivers</a><a class="l3" href="#upkeep"><span>6.3</span>Upkeep</a><a class="l3" href="#what-s-going-on-right-now"><span>6.4</span>What's going on right now</a><a class="l3" href="#privacy"><span>6.5</span>Privacy</a><a class="l3" href="#backups"><span>6.6</span>Backups</a><a class="l3" href="#the-arch-wiki-offline"><span>6.7</span>The Arch Wiki, offline</a><a class="l3" href="#your-phone"><span>6.8</span>Your phone</a><a class="l3" href="#quick-look"><span>6.9</span>Quick Look</a><a class="l3" href="#security"><span>6.10</span>Security</a><a class="l3" href="#games"><span>6.11</span>Games</a><a class="l2" href="#apps"><span>7</span>The apps</a><a class="l3" href="#store"><span>7.1</span>Store</a><a class="l3" href="#dr-help"><span>7.2</span>Dr. Help</a><a class="l2" href="#hood"><span>8</span>Under the hood</a><a class="l2" href="#numbers"><span>9</span>The numbers</a><a class="l3" href="#on-a-real-laptop"><span>9.1</span>On a real laptop</a></nav></details>
   </aside>
   <main class="doc" id="main">
     <h1>Vyntaris wiki</h1>
@@ -133,9 +122,9 @@ first minutes; a notification says when, and whether a restart is needed.</p>
 <h2 id="check"><span class="n">2</span>Checking the download</h2>
 <p>This is optional, but it's a good habit. Put <a href="https://dl.vyntarisos.com/SHA256SUMS">SHA256SUMS</a>, <a href="https://dl.vyntarisos.com/SHA256SUMS.sig">SHA256SUMS.sig</a> and <a href="/vyntaris.gpg">vyntaris.gpg</a> in the same folder as the ISO.</p>
 <p>This checks that the file arrived whole:</p>
-<div class="cmd term"><pre id="sum" tabindex="0">sha256sum --ignore-missing -c SHA256SUMS</pre><button type="button" data-copy="sum" hidden>Copy</button></div>
+<div class="cmd term"><pre id="sum">sha256sum --ignore-missing -c SHA256SUMS</pre><button type="button" data-copy="sum" hidden>Copy</button></div>
 <p>And this checks that the checksums really are ours:</p>
-<div class="cmd term"><pre id="sig" tabindex="0">gpg --import vyntaris.gpg &amp;&amp; gpg --verify SHA256SUMS.sig SHA256SUMS</pre><button type="button" data-copy="sig" hidden>Copy</button></div>
+<div class="cmd term"><pre id="sig">gpg --import vyntaris.gpg &amp;&amp; gpg --verify SHA256SUMS.sig SHA256SUMS</pre><button type="button" data-copy="sig" hidden>Copy</button></div>
 <p>The signing key's fingerprint is <code>567C CD91 2301 A261 B06D AFFF C090 5C46 984D 9F8B</code>.</p>
 
 <h2 id="first"><span class="n">3</span>The first minutes</h2>
@@ -211,7 +200,7 @@ first minutes; a notification says when, and whether a restart is needed.</p>
 <details>
   <summary>How do I change the language?</summary>
   <p>Settings → Date, time &amp; language. It takes effect at the next login. Vyntaris speaks English, Serbian,
-  German, French, Spanish, Italian, Portuguese, Polish and Russian.</p>
+  German, French, Spanish, Italian, Portuguese and Polish.</p>
 </details>
 <details>
   <summary>Is it Arch Linux? Does the Arch Wiki apply?</summary>
@@ -319,20 +308,57 @@ restart.</p>
 
 <h2 id="numbers"><span class="n">9</span>The numbers</h2>
 <p>GNOME, KDE Plasma and Vyntaris ran in three identical virtual machines on the same Arch Linux base. We timed each from the screen, at the moment it stopped changing, and took the median of three starts. This was in October 2026.</p>
-<p>Vyntaris has the best result in 8 of 20.</p>
-<p><a href="/performance/">See every result, how we measured, and the times on a real laptop.</a></p>
-
+<p>Vyntaris has the best result in 8 of 20. Lower is better, except free memory, and the best of each row is in bold. Where an app has two times, the first is its first opening after the start.</p>
+<div class="table-scroll"><table class="measures">
+      <thead><tr><th scope="col">Measure</th><th scope="col">Vyntaris</th><th scope="col">GNOME</th><th scope="col">KDE Plasma</th></tr></thead>
+      <tbody><tr class="group"><th scope="rowgroup" colspan="4">Starting and stopping</th></tr>
+      <tr><th scope="row">Power on to the login screen</th><td class="us"><strong>9.47 s<span class="visually-hidden"> (best)</span></strong></td><td>11.16 s</td><td>10.09 s</td></tr>
+      <tr><th scope="row">Enter to a desktop you can use</th><td class="us"><strong>1.49 s<span class="visually-hidden"> (best)</span></strong></td><td>2.83 s</td><td>4.68 s</td></tr>
+      <tr><th scope="row">Shut down to off</th><td class="us"><strong>1.19 s<span class="visually-hidden"> (best)</span></strong></td><td>1.33 s</td><td>1.23 s</td></tr>
+      </tbody>
+      <tbody><tr class="group"><th scope="rowgroup" colspan="4">Memory, two minutes after logging in</th></tr>
+      <tr><th scope="row">In use</th><td class="us"><strong>519 MB<span class="visually-hidden"> (best)</span></strong></td><td>633 MB</td><td>709 MB</td></tr>
+      <tr><th scope="row">Free</th><td class="us"><strong>2 581 MB<span class="visually-hidden"> (best)</span></strong></td><td>2 323 MB</td><td>2 282 MB</td></tr>
+      <tr><th scope="row">Held by the session's programs</th><td class="us"><strong>805 MB<span class="visually-hidden"> (best)</span></strong></td><td>1 298 MB</td><td>1 620 MB</td></tr>
+      </tbody>
+      <tbody><tr class="group"><th scope="rowgroup" colspan="4">Opening an app, the first time and again</th></tr>
+      <tr><th scope="row">Terminal</th><td class="us">0.80 s · 0.37 s</td><td>0.48 s · 0.42 s</td><td><strong>0.38 s<span class="visually-hidden"> (best)</span></strong> · <strong>0.31 s<span class="visually-hidden"> (best)</span></strong></td></tr>
+      <tr><th scope="row">Files</th><td class="us">0.72 s · 0.46 s</td><td>0.62 s · 0.49 s</td><td><strong>0.45 s<span class="visually-hidden"> (best)</span></strong> · <strong>0.35 s<span class="visually-hidden"> (best)</span></strong></td></tr>
+      <tr><th scope="row">Settings</th><td class="us">0.65 s · 0.68 s</td><td><strong>0.62 s<span class="visually-hidden"> (best)</span></strong> · <strong>0.47 s<span class="visually-hidden"> (best)</span></strong></td><td>1.03 s · 0.85 s</td></tr>
+      <tr><th scope="row">Text editor</th><td class="us">0.62 s · 0.56 s</td><td><strong>0.43 s<span class="visually-hidden"> (best)</span></strong> · 0.42 s</td><td>0.45 s · <strong>0.32 s<span class="visually-hidden"> (best)</span></strong></td></tr>
+      <tr><th scope="row">Firefox</th><td class="us">2.69 s · 1.96 s</td><td><strong>1.58 s<span class="visually-hidden"> (best)</span></strong> · <strong>1.24 s<span class="visually-hidden"> (best)</span></strong></td><td>2.12 s · 1.59 s</td></tr>
+      </tbody>
+      <tbody><tr class="group"><th scope="rowgroup" colspan="4">Size and load</th></tr>
+      <tr><th scope="row">Size of everything installed</th><td class="us">4.7 GB</td><td><strong>3.9 GB<span class="visually-hidden"> (best)</span></strong></td><td>4.3 GB</td></tr>
+      <tr><th scope="row">Packages</th><td class="us"><strong>671<span class="visually-hidden"> (best)</span></strong></td><td>768</td><td>752</td></tr>
+      <tr><th scope="row">Processes running</th><td class="us"><strong>190<span class="visually-hidden"> (best)</span></strong></td><td>217</td><td>194</td></tr>
+      <tr><th scope="row">Processor at rest</th><td class="us">0.06 %</td><td><strong>0.05 %<span class="visually-hidden"> (best)</span></strong></td><td>0.27 %</td></tr>
+      </tbody>
+    </table></div>
+<p class="fine">GNOME and KDE Plasma were measured on 22 and 23 October, Vyntaris again on 25 October as it ships now, the same way, with the same kernel, Mesa and Firefox. The size is that of every package installed, so logs and snapshots don't count. In these virtual machines nothing draws on a graphics card: every desktop draws with the processor, which slows Hyprland's windows more than the others'.</p>
+<h3 id="on-a-real-laptop"><span class="n">9.1</span>On a real laptop</h3>
+<p>Vyntaris on an AMD Ryzen 7 5800H and an RTX 3060, opening each app again, the median of five.</p>
+<div class="real"><dl>
+        <div><dt>Terminal</dt><dd>0.23 s</dd></div>
+        <div><dt>Files</dt><dd>0.36 s</dd></div>
+        <div><dt>Settings</dt><dd>0.53 s</dd></div>
+        <div><dt>Text editor</dt><dd>0.60 s</dd></div>
+        <div><dt>Firefox</dt><dd>0.92 s</dd></div>
+        </dl></div>
 
   </main>
 </div>
 
 <footer class="foot">
-  <div class="foot-cols">
-    <div><a class="brand" href="/" aria-label="Vyntaris, home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.79 11.4L13.97 10.96L14.92 10.55L15.79 10.12L16.57 9.68L16.88 9.05L16.82 8.75L16.79 8.45L16.78 8.15L16.81 7.85L16.85 7.55L16.92 7.26L17.02 6.97L17.14 6.7L17.28 6.44L17.45 6.19L17.66 5.93L17.86 5.71L18.09 5.51L18.33 5.34L18.59 5.18L18.86 5.04L20.16 2.43L16.16 2.43zM6.69 12.72L8.05 12.57L9.18 12.38L10.35 12.12L11.45 11.83L7.26 2.43L1.08 2.43zM22.55 8.18L22.5 7.74L22.36 7.32L22.14 6.93L21.85 6.6L21.5 6.32L21.1 6.12L20.67 6L20.22 5.97L19.78 6.02L19.36 6.16L18.97 6.38L18.64 6.67L18.36 7.03L18.16 7.42L18.04 7.85L18.01 8.3L18.06 8.74L18.2 9.16L18.42 9.55L18.71 9.88L19.07 10.16L19.46 10.36L19.89 10.48L20.34 10.51L20.78 10.46L21.2 10.32L21.59 10.1L21.92 9.81L22.2 9.45L22.4 9.06L22.52 8.63zM3.06 13.46L3.08 13.5L0.65 14.24L0.75 14.52L0.89 14.78L1.1 15.07L1.3 15.28L1.56 15.51L1.85 15.7L2.15 15.86L2.52 16.01L2.92 16.14L3.34 16.24L3.77 16.32L4.23 16.37L4.78 16.41L5.88 16.41L7.15 16.31L7.92 16.21L8.7 16.08L9.49 15.92L10.4 15.7L11.22 15.49L12.13 15.21L12.93 14.95L13.82 14.62L14.69 14.27L15.44 13.94L16.25 13.55L16.93 13.19L17.66 12.77L18.25 12.39L18.81 12L19.32 11.6L18.83 11.42L18.37 11.17L17.96 10.85L17.59 10.48L16.86 10.93L15.99 11.39L15.03 11.84L13.99 12.27L12.9 12.66L11.87 12.98L10.83 13.27L9.7 13.53L8.59 13.73L7.52 13.88L6.52 13.96L5.6 13.98L4.79 13.94L4.06 13.84L3.48 13.69L3.23 13.58zM13.4 16.08L11.97 16.54L11.02 16.81L10.07 17.05L9.15 17.24L11.07 20.77z"/></svg><span>Vyntaris</span></a><p>Built on Arch Linux, Hyprland and Quickshell. Colours by Catppuccin.</p></div>
-    <nav aria-label="System"><b>System</b><a href="/features/">Features</a><a href="/performance/">Performance</a><a href="/download/">Download</a><a href="/releases/">Releases</a></nav>
-    <nav aria-label="Help"><b>Help</b><a href="/wiki/">Wiki</a><a href="/faq/">Questions</a><a href="/community/">Community</a><a href="https://github.com/vyntaris/vyntaris/issues">Report a problem</a></nav>
-    <nav aria-label="Project"><b>Project</b><a href="https://github.com/vyntaris/vyntaris">Source on GitHub</a><a href="https://github.com/vyntaris/vyntaris/security/policy">Security</a><a href="/policy/">Privacy</a><a href="/tos/">Terms</a></nav>
-  </div>
+  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.79 11.4L13.97 10.96L14.92 10.55L15.79 10.12L16.57 9.68L16.88 9.05L16.82 8.75L16.79 8.45L16.78 8.15L16.81 7.85L16.85 7.55L16.92 7.26L17.02 6.97L17.14 6.7L17.28 6.44L17.45 6.19L17.66 5.93L17.86 5.71L18.09 5.51L18.33 5.34L18.59 5.18L18.86 5.04L20.16 2.43L16.16 2.43zM6.69 12.72L8.05 12.57L9.18 12.38L10.35 12.12L11.45 11.83L7.26 2.43L1.08 2.43zM22.55 8.18L22.5 7.74L22.36 7.32L22.14 6.93L21.85 6.6L21.5 6.32L21.1 6.12L20.67 6L20.22 5.97L19.78 6.02L19.36 6.16L18.97 6.38L18.64 6.67L18.36 7.03L18.16 7.42L18.04 7.85L18.01 8.3L18.06 8.74L18.2 9.16L18.42 9.55L18.71 9.88L19.07 10.16L19.46 10.36L19.89 10.48L20.34 10.51L20.78 10.46L21.2 10.32L21.59 10.1L21.92 9.81L22.2 9.45L22.4 9.06L22.52 8.63zM3.06 13.46L3.08 13.5L0.65 14.24L0.75 14.52L0.89 14.78L1.1 15.07L1.3 15.28L1.56 15.51L1.85 15.7L2.15 15.86L2.52 16.01L2.92 16.14L3.34 16.24L3.77 16.32L4.23 16.37L4.78 16.41L5.88 16.41L7.15 16.31L7.92 16.21L8.7 16.08L9.49 15.92L10.4 15.7L11.22 15.49L12.13 15.21L12.93 14.95L13.82 14.62L14.69 14.27L15.44 13.94L16.25 13.55L16.93 13.19L17.66 12.77L18.25 12.39L18.81 12L19.32 11.6L18.83 11.42L18.37 11.17L17.96 10.85L17.59 10.48L16.86 10.93L15.99 11.39L15.03 11.84L13.99 12.27L12.9 12.66L11.87 12.98L10.83 13.27L9.7 13.53L8.59 13.73L7.52 13.88L6.52 13.96L5.6 13.98L4.79 13.94L4.06 13.84L3.48 13.69L3.23 13.58zM13.4 16.08L11.97 16.54L11.02 16.81L10.07 17.05L9.15 17.24L11.07 20.77z"/></svg><span>Vyntaris</span></a>
+  <span>Built on Arch Linux, Hyprland and Quickshell. Colours by Catppuccin.</span>
+  <nav aria-label="More">
+    <a href="/wiki/">Wiki</a>
+    <a href="/policy/">Privacy</a>
+    <a href="/tos/">Terms</a>
+    <a href="https://github.com/vyntaris/vyntaris">GitHub</a>
+    <a href="https://github.com/vyntaris/vyntaris/issues">Report a problem</a>
+  </nav>
 </footer>
 <p class="visually-hidden" aria-live="polite" id="status"></p>
 <script src="/js/desk.js" defer></script>
