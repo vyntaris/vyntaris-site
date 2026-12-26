@@ -10,12 +10,19 @@
   const bar = $(".bar"), island = $(".island");
   const edge = svgEl("svg", { class: "edge", "aria-hidden": "true" }), edgeFill = svgEl("path", { class: "fill" }), edgeLine = svgEl("path", { class: "line" });
   edge.append(edgeFill, edgeLine); bar.prepend(edge);
+  // the island as the shell draws it: a slanted dip of 11, its corners rounded (BarShape.qml, slant)
   const drawEdge = () => {
-    const b = bar.getBoundingClientRect(), r = island.getBoundingClientRect(), y = b.height - .5, d = 11, s = 14;
-    const a = r.left - b.left, z = r.right - b.left;
-    const dip = `L${f(a - s)} ${y}Q${f(a - s / 2)} ${y} ${f(a)} ${y + d / 2}Q${f(a + s / 2)} ${y + d} ${f(a + s)} ${y + d}L${f(z - s)} ${y + d}Q${f(z - s / 2)} ${y + d} ${f(z)} ${y + d / 2}Q${f(z + s / 2)} ${y} ${f(z + s)} ${y}`;
+    const b = bar.getBoundingClientRect(), r = island.getBoundingClientRect(), y = b.height, B = y + 11, lean = 13.2, sh = 12.8;
+    const L = r.left - b.left, R = r.right - b.left;
+    const pts = [[L - lean - sh, y], [L - lean, y], [L, B], [R, B], [R + lean, y], [R + lean + sh, y]], round = [0, sh, 6.6, 6.6, sh, 0];
+    let dip = "";
+    for (let i = 1; i < 5; i++) {
+      const [x, z] = pts[i], to = (p, k) => { const d = Math.hypot(p[0] - x, p[1] - z); return `${f(x + (p[0] - x) / d * k)} ${f(z + (p[1] - z) / d * k)}`; };
+      const k = Math.min(round[i], ...[pts[i - 1], pts[i + 1]].map(p => Math.hypot(p[0] - x, p[1] - z) / 2));
+      dip += `L${to(pts[i - 1], k)}Q${f(x)} ${f(z)} ${to(pts[i + 1], k)}`;
+    }
     edgeLine.setAttribute("d", `M0 ${y}${dip}L${b.width} ${y}`);
-    edgeFill.setAttribute("d", `M${f(a - s)} 0L${f(a - s)} ${y}${dip.slice(dip.indexOf("Q"))}L${f(z + s)} 0Z`);
+    edgeFill.setAttribute("d", `M${f(L - lean - sh)} 0L${f(L - lean - sh)} ${y}${dip}L${f(R + lean + sh)} ${y}L${f(R + lean + sh)} 0Z`);
     bar.classList.add("edged");
   };
   const edges = new ResizeObserver(drawEdge);
@@ -28,21 +35,21 @@
   const tick = () => {
     const d = new Date();
     clock.dateTime = d.toISOString();
-    const day = innerWidth < 350 ? "" : fmt.format(d).replace(",", "") + "  "; // no room for it on the smallest phones
-    clock.textContent = `${day}${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    const day = document.createElement("span"), time = document.createElement("span");
+    day.textContent = fmt.format(d).replace(",", "");
+    time.textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    clock.replaceChildren(...innerWidth < 350 ? [time] : [day, time]); // no room for the day on the smallest phones
     setTimeout(tick, (60 - d.getSeconds()) * 1000);
   };
   tick();
 
-  // a picture comes in softly once it has arrived, instead of appearing line by line
-  const soften = img => {
-    if (img.complete && img.naturalWidth) return;
-    img.classList.add("arriving");
-    const done = () => img.classList.remove("arriving");
-    img.addEventListener("load", done, { once: true });
-    img.addEventListener("error", done, { once: true });
-  };
-  $$("main img").filter(img => !img.closest(".stage, .hero-shot")).forEach(soften);
+  // a jump to a section far away goes straight there: scrolling past everything on the way shows an empty screen
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.pathname !== location.pathname || a.hash.length < 2) return;
+    const to = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (to) document.documentElement.style.scrollBehavior = Math.abs(to.getBoundingClientRect().top) > innerHeight * 2 ? "auto" : "";
+  });
 
   // side menus: one page at a time, the next picture already here when it's asked for
   $$(".switcher").forEach(sw => {
@@ -188,13 +195,27 @@
     });
   }
 
+  // the bar's title is the window you're in; a workspace under the pointer says its name there
+  const title = $(".bar .title");
+  let current = title ? title.textContent : "";
+  const entitle = s => { if (title && s && title.textContent !== s) { title.textContent = s; title.classList.remove("swap"); void title.offsetWidth; title.classList.add("swap"); } };
+  $$(".ws a").forEach(a => {
+    const name = a.title;
+    a.removeAttribute("title");
+    ["pointerenter", "focus"].forEach(e => a.addEventListener(e, () => entitle(name)));
+    ["pointerleave", "blur"].forEach(e => a.addEventListener(e, () => entitle(current)));
+  });
+
   // the bar says where you are: the last of its sections you've reached
   const links = $$('.ws a[href^="#"], .menu a[href^="#"]');
   if (links.length) {
     const stops = [...new Set(links.map(a => a.hash))].map(h => $(h)).filter(Boolean);
+    const named = $$("[data-title]");
     let waiting = false;
     const where = () => {
       waiting = false;
+      const win = named.filter(s => s.getBoundingClientRect().top <= innerHeight * .45).at(-1);
+      if (win && win.dataset.title !== current) entitle(current = win.dataset.title);
       const at = stops.map(s => [s, s.getBoundingClientRect().top]).filter(s => s[1] <= innerHeight * .45).sort((a, b) => b[1] - a[1])[0];
       links.forEach(a => at && a.hash === "#" + at[0].id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     };

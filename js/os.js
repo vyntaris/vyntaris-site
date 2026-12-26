@@ -82,6 +82,7 @@
   const all = [];
   let ws = 1;
   const here = () => all.filter(w => w.ws === ws);
+  let full = false;
   const narrow = () => area.clientWidth < 640;
   const beside = () => getComputedStyle(desk).display === "grid";
   // Hyprland's dwindle: each new window halves the last one, along its longer side
@@ -95,19 +96,24 @@
   const place = () => {
     const wins = here(), W = area.clientWidth, H = area.clientHeight;
     let r = { x: 0, y: 0, w: W, h: H };
-    if (beside()) {
+    const big = !narrow() && wins.find(w => w.max);
+    if (beside() && !full) {
       const left = area.getBoundingClientRect().left;
       // two windows leave the middle to the island and the wallpaper; more of them take it
-      const from = wins.length < 3 ? innerWidth / 2 + PANELS.control.width / 2 + lean(560) + 12 : $(".pitch", desk).getBoundingClientRect().right + 28;
+      const from = wins.length < 3 && !big ? innerWidth / 2 + PANELS.control.width / 2 + lean(560) + 12 : $(".pitch", desk).getBoundingClientRect().right + 28;
       r = { x: from - left, y: 0, w: W - (from - left), h: H };
     }
     const one = narrow(), rects = one ? wins.map(() => r) : dwindle(r, wins.length);
     all.forEach(w => { if (w.ws !== ws) w.node.hidden = true; });
     wins.forEach((w, i) => {
-      const { x, y, w: ww, h } = rects[i];
+      const { x, y, w: ww, h } = w === big ? r : rects[i];
+      w.node.classList.toggle("max", w === big);
+      $(".os-max", w.node).setAttribute("aria-pressed", String(w === big));
       Object.assign(w.node.style, { left: x + "px", top: y + "px", width: ww + "px", height: h + "px" });
       w.node.hidden = one && w !== wins.at(-1);
-      $(".os-move", w.node).hidden = one || wins.length < 2;
+      w.node.inert = !!big && w !== big;
+      $(".os-move", w.node).hidden = one || wins.length < 2 || !!big;
+      $(".os-max", w.node).hidden = one;
     });
   };
   const focus = w => all.forEach(o => o.node.toggleAttribute("data-on", o === w));
@@ -131,11 +137,13 @@
     if (here().length) focus(here().at(-1));
     status.textContent = `Workspace ${n}, ${here().length ? here().map(w => APPS[w.id].name).join(", ") : "empty"}`;
   };
+  // one window over the others, and back
+  const maximize = w => { const on = !w.max; here().forEach(o => { o.max = false; }); w.max = on; if (on) hide(); place(); focus(w); };
   // two windows change places
   const swap = (a, b) => { const i = all.indexOf(a), j = all.indexOf(b); all[i] = b; all[j] = a; place(); focus(a); };
   const drag = w => {
     w.node.addEventListener("pointerdown", e => {
-      if (e.button || e.pointerType === "touch" || narrow() || e.target.closest("input, a, li, .os-term, button:not(.os-move)")) return;
+      if (e.button || w.max || e.pointerType === "touch" || narrow() || e.target.closest("input, a, li, .os-term, button:not(.os-move)")) return;
       const x0 = e.clientX, y0 = e.clientY;
       let moving = false, over = null;
       const no = n => n.preventDefault(); // the browser would drag a picture or select text instead
@@ -160,11 +168,12 @@
   };
   const open = (id, page) => {
     let w = all.find(o => o.id === id);
+    all.forEach(o => { if (o !== w) o.max = false; });
     if (w) { if (w.ws !== ws) goto(w.ws); if (narrow()) all.push(...all.splice(all.indexOf(w), 1)); }
     else {
       if (here().length === 4) close(here()[0]);
       const name = APPS[id].name;
-      const node = el(`<section class="os-win" data-app="${id}" aria-label="${name}"><div class="os-body"></div><span class="os-ends"><button class="os-move" type="button" aria-label="Move ${name}" title="Drag to move, or press to change places">${ic("select_window")}</button><button class="os-x" type="button" aria-label="Close ${name}">${ic("close")}</button></span></section>`);
+      const node = el(`<section class="os-win" data-app="${id}" aria-label="${name}"><div class="os-body"></div><span class="os-ends"><button class="os-move" type="button" aria-label="Move ${name}" title="Drag to move, or press to change places">${ic("select_window")}</button><button class="os-max" type="button" aria-pressed="false" aria-label="Maximize ${name}" title="Maximize, or double-click the top">${ic("open_in_full")}</button><button class="os-x" type="button" aria-label="Close ${name}">${ic("close")}</button></span></section>`);
       w = { id, node, ws };
       all.push(w);
       area.append(node);
@@ -175,12 +184,16 @@
       node.addEventListener("focusin", () => focus(w));
       $(".os-x", node).addEventListener("click", () => close(w));
       $(".os-move", node).addEventListener("click", () => { const l = here(); if (!w.moved && l.length > 1) { swap(w, l[(l.indexOf(w) + 1) % l.length]); $(".os-move", node).focus({ preventScroll: true }); } });
+      $(".os-max", node).addEventListener("click", () => maximize(w));
+      node.addEventListener("dblclick", e => { if (!narrow() && e.target.closest(".os-side, .os-title, .os-verdict") && !e.target.closest("button, input")) maximize(w); });
       drag(w);
     }
     place(); focus(w); marks();
+    if (crowded()) hide(); // the panel would cover them
     if (page && w.go) w.go(page);
     return w;
   };
+  const crowded = () => full || here().length > 2 || here().some(w => w.max);
   const launch = (id, page) => {
     const w = open(id, page);
     if (!beside() || scrollY > innerHeight * .4) (beside() ? desk : area).scrollIntoView({ block: beside() ? "start" : "center" });
@@ -189,18 +202,47 @@
   };
   const onChange = (w, f) => { f.win = w.id; heard.push(f); f(); };
 
+  // three things to try: each opens its app and marks what to press
+  let task = "";
+  const TASKS = {
+    install: { label: "Install an app", app: "store", say: "Press Install", at: w => $(".os-list li:not([hidden]) button:not(.have, .busy)", w.node) },
+    colour: { label: "Change the colour", app: "settings", page: "Appearance", say: "Pick a colour", at: w => $(".os-swatches", w.node) },
+    fix: { label: "Fix a problem", app: "doctor", say: "Press Fix it", at: w => $(".os-do", w.node) },
+  };
+  const unhint = () => $$("[data-hint]", area).forEach(n => n.removeAttribute("data-hint"));
+  const guide = k => {
+    const t = TASKS[k];
+    let w = all.find(o => o.id === t.app);
+    if (w && k === "fix" && !t.at(w)) close(w); // already fixed: a new problem
+    unhint(); hide();
+    w = open(t.app, t.page);
+    const search = $(".os-find input", w.node);
+    if (search) { search.value = ""; $("[data-cat]", w.node).click(); }
+    task = k; tell(t.say, 6000);
+    const n = t.at(w);
+    if (n) { n.setAttribute("data-hint", ""); (n.matches("button") ? n : $("button", n)).focus({ preventScroll: true }); }
+    if (!beside() && !full) area.scrollIntoView({ block: "center" });
+  };
+  const did = k => {
+    const b = $(`[data-task="${k}"]`, dock);
+    b.classList.add("done"); b.setAttribute("aria-label", TASKS[k].label + ", done");
+    if (task === k) { task = ""; unhint(); }
+  };
+
   // under the desktop: the apps, the workspaces, and what this is
   const dock = el(`<div class="os-dock">
     <p>This is a simulation, not a real Linux session.</p>
     <nav aria-label="Open an app">${Object.entries(APPS).map(([k, a]) => `<button type="button" data-open="${k}" title="${a.name}" aria-label="${a.name}">${ic(a.icon)}<span>${a.name}</span></button>`).join("")}</nav>
     <div class="os-spaces" role="group" aria-label="Workspaces">${[1, 2, 3].map(n => `<button type="button" data-ws="${n}" aria-label="Workspace ${n}">${n}</button>`).join("")}</div>
-    <div class="os-ways"><button type="button" data-way="reset">Reset</button><button type="button" data-way="stop">Close the demo</button></div>
+    <div class="os-try" role="group" aria-label="Things to try">${Object.entries(TASKS).map(([k, t]) => `<button type="button" data-task="${k}">${ic("check")}<span>${t.label}</span></button>`).join("")}</div>
+    <div class="os-ways"><button type="button" data-way="stop">${ic("close")}<span>Back to the site</span></button><button type="button" data-way="full">${ic("fullscreen")}<span>Full screen</span></button><button type="button" data-way="reset">${ic("restart_alt")}<span>Reset</span></button></div>
   </div>`);
   const status = $("#status");
   dock.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.open) open(b.dataset.open); else if (b.dataset.ws) goto(+b.dataset.ws); else b.dataset.way === "reset" ? reset() : stop();
+    if (b.dataset.open) open(b.dataset.open); else if (b.dataset.ws) goto(+b.dataset.ws); else if (b.dataset.task) guide(b.dataset.task);
+    else ({ reset, stop, full: () => fill(!full) })[b.dataset.way]();
   });
   const marks = () => {
     $$("[data-open]", dock).forEach(b => b.setAttribute("aria-pressed", String(narrow() ? here().at(-1)?.id === b.dataset.open : here().some(w => w.id === b.dataset.open))));
@@ -231,7 +273,7 @@
       const p = busy.get(id) + 1;
       if (p > 8) {
         busy.delete(id); installed.add(id);
-        tell(`${name} installed`); changed();
+        tell(`${name} installed`); changed(); did("install");
         return;
       }
       busy.set(id, p); tell(`${Math.round(p / 8 * 100)}%  Installing ${name}`, 0); changed();
@@ -287,7 +329,7 @@
       const make = {
         Appearance() {
           const swatches = el(`<div class="os-row"><span>Accent</span><div class="os-swatches" role="group" aria-label="Accent"><small></small>${Object.entries(ACCENTS).map(([n, c]) => `<button type="button" data-accent="${n}" aria-label="${cap(n)}" title="${cap(n)}" style="--c:${c}">${ic("check")}</button>`).join("")}</div></div>`);
-          $$("button", swatches).forEach(b => b.addEventListener("click", () => { state.accent = b.dataset.accent; dress(); }));
+          $$("button", swatches).forEach(b => b.addEventListener("click", () => { state.accent = b.dataset.accent; dress(); did("colour"); }));
           const segs = [seg("Theme", ["Dark", "Light", "Auto"], () => state.theme, v => { state.theme = v; dress(); }),
             seg("Text size", ["Small", "Normal", "Large"], () => state.size, v => { state.size = v; area.dataset.size = v; changed(); }),
             seg("Windows open", ["Rise", "Pop", "Fade"], () => state.open, v => { state.open = v; changed(); enter(w.node); })];
@@ -341,6 +383,7 @@
           b.textContent = "Everything's fine"; s.textContent = "Fixed just now";
           $(".os-verdict use", body).setAttribute("href", "/shots/ui.svg#check"); $("use", row).setAttribute("href", "/shots/ui.svg#check");
           $("p", row).innerHTML = "Printer service: running<small>It was started again.</small>";
+          did("fix");
         }, 1100);
       });
     },
@@ -498,9 +541,9 @@
 
   island.addEventListener("click", () => showing ? hide(true) : show("control"));
   panel.addEventListener("click", e => { const b = e.target.closest("[data-do]"); if (b) b.dataset.do === "close" ? hide(true) : show(b.dataset.do); });
-  document.addEventListener("pointerdown", e => { if (showing && !e.composedPath().includes(panel) && !island.contains(e.target) && !e.target.closest("#os, .os-dock")) hide(); });
+  document.addEventListener("pointerdown", e => { if (showing && !e.composedPath().includes(panel) && !island.contains(e.target) && !e.target.closest(crowded() ? ".os-dock" : "#os, .os-dock")) hide(); });
   document.addEventListener("keydown", e => {
-    if (!showing) return;
+    if (!showing) { if (e.key === "Escape" && full) fill(false); return; }
     if (e.key === "Escape") hide(true);
     // as on the desktop: with the control center open, the first letter already searches
     else if (showing === "control" && /^[a-z0-9]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); show("search", e.key); }
@@ -515,12 +558,25 @@
     Object.assign(state, FRESH);
     installed.clear(); ["firefox", "code-oss"].forEach(a => installed.add(a)); busy.clear();
     delete area.dataset.size;
+    task = ""; $$("[data-task]", dock).forEach(b => { b.classList.remove("done"); b.removeAttribute("aria-label"); });
     rest(); setNight(false); setBrightness(100); dress();
   };
-  const begin = () => { open("store"); open("settings"); if (beside()) setTimeout(() => { if (running && !showing) show("control", "", true); }, calm.matches ? 0 : 350); };
+  const begin = () => { open("store"); open("settings"); if (beside()) setTimeout(() => { if (running && !showing && !crowded()) show("control", "", true); }, calm.matches ? 0 : 350); };
+  // the demo over the whole page, and over the whole screen where the browser allows it
+  const fill = on => {
+    if (on === full) return;
+    full = on; hide();
+    scrollTo({ top: 0, behavior: "instant" });
+    root.classList.toggle("demo-full", on);
+    $('[data-way="full"] span', dock).textContent = on ? "Leave full screen" : "Full screen";
+    if (on) root.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen();
+    place(); marks();
+    if (!on && !beside()) area.scrollIntoView({ block: "center" });
+  };
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && running) fill(false); });
   const reset = () => { clean(); begin(); status.textContent = "The demo is back to how it started"; };
   const stop = () => {
-    clean(); running = false;
+    fill(false); clean(); running = false;
     desk.classList.remove("demo"); area.hidden = true;
     dock.remove(); island.remove(); say.remove(); panel.remove();
     delete root.dataset.scheme; root.style.removeProperty("--accent"); root.style.removeProperty("--ink");
